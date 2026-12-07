@@ -65,7 +65,7 @@ jobs:
         cache: pip
         cache-dependency-path: backend/requirements.txt
     - name: Set up Node.js
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: '18'
         cache: 'npm'
@@ -76,7 +76,7 @@ jobs:
         cd frontend
         npm ci
     - name: Cache eslint/tsc
-      uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: |
           frontend/node_modules/.cache/eslint
@@ -90,7 +90,7 @@ jobs:
         npm run lint
         npm run type-check
     - name: Set up Node.js 22 (registry)
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: '22'
     - name: Registry typecheck and tests
@@ -151,7 +151,7 @@ jobs:
     timeout-minutes: 15
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with: { node-version: '22', cache: 'npm', cache-dependency-path: frontend/package-lock.json }
     - name: Frontend unit tests
       run: cd frontend && npm ci && npm test -- --ci
@@ -163,7 +163,7 @@ jobs:
     timeout-minutes: 15
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with: { node-version: '22', cache: 'npm', cache-dependency-path: frontend/package-lock.json }
     - name: Standalone relay guard (production build)
       run: cd frontend && npm ci && npm run test:standalone
@@ -216,7 +216,7 @@ jobs:
       run: |
         bash scripts/lab.sh up
         cd blocker && RUN_INTEGRATION=1 python -m pytest tests/lab -v  # leaves the lab up for e2e
-    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with: { node-version: '22', cache: 'npm', cache-dependency-path: frontend/package-lock.json }
     # the e2e container sits on the offline lab network; it uses these node_modules
     - run: cd frontend && npm ci
@@ -303,7 +303,7 @@ jobs:
         output: 'trivy-results.sarif'
     
     - name: Upload Trivy scan results to GitHub Security tab
-      uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
       if: always()
       with:
         sarif_file: 'trivy-results.sarif'
